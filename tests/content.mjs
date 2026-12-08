@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const data = JSON.parse(readFileSync(new URL('../public/data.json', import.meta.url), 'utf8'));
+for (const k of ['tower', 'fiveDice', 'poker', 'domSub', 'bowl', 'truthOrDare', 'alphabet']) assert.ok(data[k], `data.json has ${k}`);
+assert.equal(data.poker.rounds.length, 19);
+assert.ok(data.bowl.twists.every(t => !t.levels || t.levels.length >= 2), 'twist levels have at least two steps');
+const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+assert.ok(!/fetch\((?!'\/data\.json')/.test(app), 'the app never sends data anywhere');
+assert.ok(!/\b(alert|confirm|prompt)\(/.test(app.replace(/confirmReset\(\)/g, '')), 'no blocking dialogs');
+console.log('PASS: data shape, twist levels, no outbound requests, no blocking dialogs.');

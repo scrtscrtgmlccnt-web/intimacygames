@@ -1,0 +1,16 @@
+name = "intimacygames"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = true
+send_metrics = false
+
+# A static site: every game runs in the visitor's browser, so there is no worker code or database yet.
+# Reserved D1 databases for future features (not bound): intimacygames-db 17c06708-ad7e-415f-8ff9-93a69fd90dc5,
+# intimacygames-preview-db e0ec06ba-8f40-446e-8cd4-35e2d28ee4e8.
+[assets]
+directory = "./public"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+
+[observability]
+enabled = false
