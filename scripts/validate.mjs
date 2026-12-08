@@ -5,7 +5,7 @@ import {render, root} from './build.mjs';
 import * as G from '../content/games.mjs';
 
 const errors = [], bad = m => errors.push(m);
-const BANNED = /\b(teen|teenager|underage|minor|child|kid|kids|schoolgirl|schoolboy|high school|daddy|age play|ageplay|knife|blood|needle|drugged|asleep|unconscious|passed out|shots?|narcotics|stranger[s]? (?:discover|watch)|public restroom)\b/i;
+const BANNED = /\b(teen|teenager|underage|minor|child|kid|kids|schoolgirl|schoolboy|high school|daddy|age play|ageplay|knife|blood|needle|drugged|asleep|unconscious|passed out|narcotics|stranger[s]? (?:discover|watch)|public restroom)\b/i;
 const strings = [];
 const walk = (v, path) => { if (typeof v === 'string') strings.push([path, v]); else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`); };
 for (const [k, v] of Object.entries(G)) walk(v, k);

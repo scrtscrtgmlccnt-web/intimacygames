@@ -165,6 +165,9 @@ function confirmReset() { return true; }
 // After any move, bring the newly drawn card into view (matters on phones).
 tool?.addEventListener('click', e => { if (!e.target.closest('button')) return; setTimeout(() => { const d = $('.draw', tool); if (!d) return; const r = d.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) d.scrollIntoView({block: 'center', behavior: 'smooth'}); }, 30); });
 
+// Print button: prints the rules and cards only.
+document.addEventListener('click', e => { if (e.target.closest('[data-print]')) window.print(); });
+
 // Quick game timers
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-timer]'); if (!b) return;
