@@ -22,7 +22,7 @@ if (G.domSub.stages.length !== 10 || G.domSub.stages.some(s => s.actions.length 
 for (const h of ['flirty', 'hot', 'wild']) for (const k of ['truths', 'dares']) if ((G.truthOrDare[k][h] || []).length < 10) bad(`truth or dare ${k} ${h} needs at least 10`);
 if (Object.keys(G.alphabet.ideas).length !== 26) bad('alphabet needs all 26 letters');
 for (const [f, body] of Object.entries(render())) { const p = join(root, 'public', f); if (!existsSync(p) || readFileSync(p, 'utf8') !== body) bad(`public/${f} is out of date: run npm run build`); }
-for (const f of ['app.js', 'site.css', 'favicon.svg', 'og.png']) if (!existsSync(join(root, 'public', f))) bad(`public/${f} is missing`);
+for (const f of ['app.js', 'site.css', 'favicon.ico', 'apple-touch-icon.png', 'logo.webp', 'logo-sm.webp', 'og.png']) if (!existsSync(join(root, 'public', f))) bad(`public/${f} is missing`);
 // Articles and research: SEO fields, FAQ, internal links, house style.
 const articles = loadArticles(root);
 if (articles.length < 1) bad('content/articles has no articles');

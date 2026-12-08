@@ -53,14 +53,16 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:image" content="${SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0b09">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=${version}">
 </head>
 <body data-page="${page}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="/" aria-label="The Intimacy Games home">${laurel('brand__laurel')}<span class="brand__name"><small>The</small>Intimacy Games</span></a>
+  <a class="brand" href="/" aria-label="The Intimacy Games home"><img class="brand__logo" src="/logo-sm.webp" alt="The Intimacy Games" width="240" height="172"></a>
   <nav class="nav">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </header>
 <main id="main">
@@ -103,9 +105,8 @@ export function render() {
   const out = {};
   out['index.html'] = layout({title: 'The Intimacy Games: sex games for couples', description: 'Free sex games for adult couples, ready to print or play on your phone: strip poker, a dirty block tower, five dice, Dom vs. Sub, truth or dare and more.', path: '/', page: 'home', body: `
 <section class="hero">
-  ${laurel('hero__laurel')}
+  <h1 class="hero__logo"><img src="/logo.webp" alt="The Intimacy Games" width="600" height="431" fetchpriority="high"></h1>
   <p class="kicker">Game night for two</p>
-  <h1 class="h-display">The Intimacy Games</h1>
   <p class="lead">Eight classic games, rewritten to be played for clothes, kisses and a lot more. Print the rules and cards, or deal straight from your phone.</p>
   <p><a class="btn" href="#games">Choose a game</a> <a class="btn btn--ghost" href="/house-rules">House rules</a></p>
 </section>
