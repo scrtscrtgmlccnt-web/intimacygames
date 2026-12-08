@@ -3,6 +3,7 @@ import {writeFileSync, readFileSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import * as G from '../content/games.mjs';
+import {loadArticles, articleBody, articlesIndex, statsBody} from './articles.mjs';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://theintimacygames.com';
@@ -36,7 +37,7 @@ export function laurel(cls = 'laurel') {
   return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor">${leaves.join('')}</g></svg>`;
 }
 
-const nav = [['/', 'The Games'], ['/quick-games', 'Quick Games'], ['/house-rules', 'House Rules']];
+const nav = [['/', 'The Games'], ['/quick-games', 'Quick Games'], ['/articles', 'Articles'], ['/resources', 'Resources'], ['/house-rules', 'House Rules']];
 const layout = ({title, description, path, page, body, noindex}) => `<!doctype html>
 <html lang="en">
 <head>
@@ -73,7 +74,7 @@ ${body}
       <p><a href="https://intimacyroleplay.com/" rel="noopener" target="_blank">Intimacy Role Play</a></p>
       <p><a href="https://thekinkmap.com/" rel="noopener" target="_blank">The Kink Map</a></p></div>
     <div><h2 class="foot__h">The fine print</h2>
-      <p><a href="/house-rules">House rules</a></p><p><a href="/privacy">Privacy</a></p>
+      <p><a href="/house-rules">House rules</a></p><p><a href="/articles">Articles</a></p><p><a href="/couples-games-stats">Research</a></p><p><a href="/privacy">Privacy</a></p>
       <p><a href="${PATREON}" rel="noopener noreferrer" target="_blank">Support us on Patreon</a></p></div>
   </div>
 </footer>
@@ -161,9 +162,37 @@ ${needsPlayers ? `<form class="players" data-players onsubmit="return false">
   out['404.html'] = layout({title: 'Not found | The Intimacy Games', description: 'Page not found.', path: '/404', page: '404', noindex: true, body: `
 <section class="game-head"><div><p class="kicker">Misdeal</p><h1 class="h-display">That card is not in the deck.</h1><p class="lead"><a href="/">Back to the table</a></p></div></section>`});
 
+  const articles = loadArticles(root);
+  const stats = JSON.parse(readFileSync(join(root, 'content/stats.json'), 'utf8'));
+  const cta = `<p><strong>Ready to deal?</strong> Pick a game from <a href="/">the table</a>, print the cards, and read <a href="/house-rules">the house rules</a> before the first hand.</p>`;
+  const head = (mark, kicker, h1, lead = '') => `<section class="game-head"><span class="game-head__coin" aria-hidden="true"><span>${mark}</span></span><div><p class="kicker">${kicker}</p><h1 class="h-display">${h1}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</div></section>`;
+  for (const a of articles) out[`${a.slug}.html`] = layout({title: a.title, description: a.description, path: `/${a.slug}`, page: 'article', body: `<div class="game-body read">${articleBody(a, {site: SITE, siteName: 'The Intimacy Games', all: articles, cta})}</div>`});
+  out['articles.html'] = layout({title: 'Sex Game Articles for Couples | The Intimacy Games', description: 'Guides for couples who play: why games build desire, planning a game night for two, strip poker rules, truth or dare questions and more.', path: '/articles', page: 'articles', body: `
+${head('✎', 'From the library', 'Articles', 'How to plan a game night, play the classics and turn any game on your shelf into something better.')}
+<div class="game-body">${articlesIndex(articles)}</div>`});
+  out['couples-games-stats.html'] = layout({title: stats.title, description: stats.description, path: '/couples-games-stats', page: 'stats', body: `
+${head('%', 'The research', esc(stats.h1))}
+<div class="game-body read">${statsBody(stats)}</div>`});
+  out['resources.html'] = layout({title: 'Couples Game Resources | The Intimacy Games', description: 'Every game, guide and sister site in one place: printable sex games, quick games, house rules, research, role play and kink-friendly stays.', path: '/resources', page: 'resources', body: `
+${head('❦', 'Everything in the house', 'Resources')}
+<div class="game-body"><div class="res">
+  <section class="res__group"><h2 class="h-block">The games</h2><ul>
+    ${GAMES.map(({path, g}) => `<li><a href="${path}">${esc(g.name)}</a>: ${esc(g.tag)}</li>`).join('\n    ')}
+    <li><a href="/quick-games">Quick Games</a>: ${G.quick.length} games with no setup</li>
+    <li><a href="/house-rules">House Rules</a>: consent, safewords and drinking like adults</li></ul></section>
+  <section class="res__group"><h2 class="h-block">Read</h2><ul>
+    ${articles.map(a => `<li><a href="/${a.slug}">${esc(a.h1 || a.title)}</a></li>`).join('\n    ')}
+    <li><a href="/couples-games-stats">${esc(stats.h1)}</a></li></ul></section>
+  <section class="res__group"><h2 class="h-block">Intimacy Resources</h2><ul>
+    <li><a href="https://theintimacymenu.com/" rel="noopener" target="_blank">The Intimacy Menu</a>: a private questionnaire that shows what you both want to try.</li>
+    <li><a href="https://intimacyroleplay.com/" rel="noopener" target="_blank">Intimacy Role Play</a>: a role play quiz and scene builder for couples.</li>
+    <li><a href="https://thekinkmap.com/" rel="noopener" target="_blank">The Kink Map</a>: kink-friendly stays with play rooms in the US, Canada and Mexico.</li>
+    <li><a href="${PATREON}" rel="noopener noreferrer" target="_blank">Support all four sites on Patreon</a></li></ul></section>
+</div></div>`});
+
   out['data.json'] = JSON.stringify({v: version, tower: G.tower, fiveDice: G.fiveDice, poker: G.poker, domSub: G.domSub, bowl: G.bowl, truthOrDare: G.truthOrDare, alphabet: G.alphabet});
   out['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`;
-  out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...GAMES.map(g => g.path), '/quick-games', '/house-rules', '/privacy'].map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
+  out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...GAMES.map(g => g.path), '/quick-games', '/house-rules', '/privacy', '/articles', '/resources', '/couples-games-stats', ...articles.map(a => '/' + a.slug)].map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
   return out;
 }
 

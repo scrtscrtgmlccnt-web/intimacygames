@@ -25,6 +25,13 @@ credentials or resources.
   Photos and videos only with consent and deleted on request. Real brand names of board games are not used.
 - Writing rules for all copy: no em dashes; no unnecessary list framings; no "this, not that" openers or reversals.
 
+## Articles and research
+- Articles are `content/articles/NN-name.md` with front matter (order, title ≤62 chars, h1, slug, description 110 to 160
+  chars, keyword, updated, at least 3 `Q:`/`A:` pairs). They build to `/<slug>`, `/articles` and the sitemap.
+  Each needs 3+ internal links and a sister-site link; `npm run validate` checks all of it. Never change a published slug.
+- Research lives in `content/stats.json` and builds to `/couples-games-stats`. Every figure must match its linked https source.
+- `/resources` links every game, article and sister site. Board game brand names stay out of articles too.
+
 ## Privacy
 - Everything runs in the browser. No accounts, no server storage, no trackers or cookies, no outbound requests.
   Cloudflare Web Analytics only, disclosed on the privacy page.
