@@ -74,4 +74,4 @@ When the game ends, keep going wherever it leads. Afterward, take a few minutes 
 
 Pick a regular night, like the first Friday of every month, and rotate who chooses the game. Between game nights, keep things warm with a long game like [the Alphabet Game](/alphabet) or [Unsafe Words](/unsafe-words).
 
-Want a night with a story? Pair a game with a role play from [Intimacy Role Play](https://intimacyroleplay.com/scene). Play a hand of strip poker as two strangers who just met at the bar.
+Want a night with a story? Pair a game with a roleplay from [Intimacy Roleplay](https://intimacyroleplay.com/scene). Play a hand of strip poker as two strangers who just met at the bar.

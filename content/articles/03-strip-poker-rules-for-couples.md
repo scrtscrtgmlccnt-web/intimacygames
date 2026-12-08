@@ -77,7 +77,7 @@ The full list of rounds is on the [strip poker page](/strip-poker), ready to pri
 
 **Blind bet.** Bet before you look at your cards. Bluffing gets a lot more interesting.
 
-**Character night.** Play as two strangers meeting at a card table. [Intimacy Role Play](https://intimacyroleplay.com/scene) can roll the characters and a twist.
+**Character night.** Play as two strangers meeting at a card table. [Intimacy Roleplay](https://intimacyroleplay.com/scene) can roll the characters and a twist.
 
 ## Keep it fun
 

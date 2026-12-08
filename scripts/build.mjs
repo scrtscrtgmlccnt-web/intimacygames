@@ -73,7 +73,7 @@ ${body}
     <div>${laurel('foot__laurel')}<p class="foot__brand">The Intimacy Games</p><p>Free games for adult couples, 18+. Nothing you play is sent anywhere.</p></div>
     <div><h2 class="foot__h">From the same house</h2>
       <p><a href="https://theintimacymenu.com/" rel="noopener" target="_blank">The Intimacy Menu</a></p>
-      <p><a href="https://intimacyroleplay.com/" rel="noopener" target="_blank">Intimacy Role Play</a></p>
+      <p><a href="https://intimacyroleplay.com/" rel="noopener" target="_blank">Intimacy Roleplay</a></p>
       <p><a href="https://thekinkmap.com/" rel="noopener" target="_blank">The Kink Map</a></p></div>
     <div><h2 class="foot__h">The fine print</h2>
       <p><a href="/house-rules">House rules</a></p><p><a href="/articles">Articles</a></p><p><a href="/couples-games-stats">Research</a></p><p><a href="/privacy">Privacy</a></p>
@@ -174,7 +174,7 @@ ${head('✎', 'From the library', 'Articles', 'How to plan a game night, play th
   out['couples-games-stats.html'] = layout({title: stats.title, description: stats.description, path: '/couples-games-stats', page: 'stats', body: `
 ${head('%', 'The research', esc(stats.h1))}
 <div class="game-body read">${statsBody(stats)}</div>`});
-  out['resources.html'] = layout({title: 'Couples Game Resources | The Intimacy Games', description: 'Every game, guide and sister site in one place: printable sex games, quick games, house rules, research, role play and kink-friendly stays.', path: '/resources', page: 'resources', body: `
+  out['resources.html'] = layout({title: 'Couples Game Resources | The Intimacy Games', description: 'Every game, guide and sister site in one place: printable sex games, quick games, house rules, research, roleplay and kink-friendly stays.', path: '/resources', page: 'resources', body: `
 ${head('❦', 'Everything in the house', 'Resources')}
 <div class="game-body"><div class="res">
   <section class="res__group"><h2 class="h-block">The games</h2><ul>
@@ -186,7 +186,7 @@ ${head('❦', 'Everything in the house', 'Resources')}
     <li><a href="/couples-games-stats">${esc(stats.h1)}</a></li></ul></section>
   <section class="res__group"><h2 class="h-block">Intimacy Resources</h2><ul>
     <li><a href="https://theintimacymenu.com/" rel="noopener" target="_blank">The Intimacy Menu</a>: a private questionnaire that shows what you both want to try.</li>
-    <li><a href="https://intimacyroleplay.com/" rel="noopener" target="_blank">Intimacy Role Play</a>: a role play quiz and scene builder for couples.</li>
+    <li><a href="https://intimacyroleplay.com/" rel="noopener" target="_blank">Intimacy Roleplay</a>: a roleplay quiz and scene builder for couples.</li>
     <li><a href="https://thekinkmap.com/" rel="noopener" target="_blank">The Kink Map</a>: kink-friendly stays with play rooms in the US, Canada and Mexico.</li>
     <li><a href="${PATREON}" rel="noopener noreferrer" target="_blank">Support all four sites on Patreon</a></li></ul></section>
 </div></div>`});

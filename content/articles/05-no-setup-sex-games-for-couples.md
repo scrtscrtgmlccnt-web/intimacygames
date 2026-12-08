@@ -49,7 +49,7 @@ A few games start in public and finish at home. Keep anything outside the bedroo
 
 **Dice Dares.** Each of you writes six dares for the other. On the date, roll a die for the one you have to pull off before you get home. First to complete theirs earns a bonus, and the loser owes a forfeit at home.
 
-**Strangers.** Each of you writes a backstory, then you meet at a bar as strangers and stay in character all night. [Intimacy Role Play](https://intimacyroleplay.com/scene) can build the characters for you.
+**Strangers.** Each of you writes a backstory, then you meet at a bar as strangers and stay in character all night. [Intimacy Roleplay](https://intimacyroleplay.com/scene) can build the characters for you.
 
 ## Games that run all week
 

@@ -102,4 +102,4 @@ Write your own questions on slips of paper and drop them in a bowl. Each of you 
 
 Keep any answers that surprise you. A truth like "I've always wanted to try being tied up" is an invitation for next time. If you find you want to explore power play, read up on safety first; our [house rules](/house-rules) cover signals and safety shears.
 
-Want to know what your partner would say yes to before you ask? [The Intimacy Menu](https://theintimacymenu.com) lets you each answer privately and shows only your matches. For questions that turn into a full scene, try [Intimacy Role Play](https://intimacyroleplay.com/quiz). And for more games with no setup, see our list of [no-setup sex games](/no-setup-sex-games-for-couples).
+Want to know what your partner would say yes to before you ask? [The Intimacy Menu](https://theintimacymenu.com) lets you each answer privately and shows only your matches. For questions that turn into a full scene, try [Intimacy Roleplay](https://intimacyroleplay.com/quiz). And for more games with no setup, see our list of [no-setup sex games](/no-setup-sex-games-for-couples).

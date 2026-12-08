@@ -2,7 +2,7 @@
 
 Free sex games for adult couples (theintimacygames.com): Tower, Five Dice, Strip Poker, Dom vs. Sub, The Bowl,
 Truth or Dare, the Alphabet Game, Unsafe Words and quick games. Content comes from the owner's game spreadsheet.
-Sister site of The Intimacy Menu, Intimacy Role Play and The Kink Map; shared support page is
+Sister site of The Intimacy Menu, Intimacy Roleplay and The Kink Map; shared support page is
 patreon.com/IntimacyResources. Imperial casino style inspired by Caesars Entertainment (black, imperial gold #976b29 to #fdc608,
 marble white, gold coins and laurels, self-hosted Cinzel and Work Sans); never use Caesars names, logos or art. Personal project of the owner: never use Coalition Technologies accounts, people,
 credentials or resources.
