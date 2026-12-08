@@ -2,7 +2,7 @@
 
 Free sex games for adult couples (theintimacygames.com): Tower, Five Dice, Strip Poker, Dom vs. Sub, The Bowl,
 Truth or Dare, the Alphabet Game, Unsafe Words and quick games. Content comes from the owner's game spreadsheet.
-Sister site of The Intimacy Menu, Intimacy Role Play and The Kink Map; shared support page is
+Sister site of The Intimacy Menu, Intimacy Roleplay and The Kink Map; shared support page is
 patreon.com/IntimacyResources. Imperial casino style inspired by Caesars Entertainment (black, imperial gold #976b29 to #fdc608,
 marble white, gold coins and laurels, self-hosted Cinzel and Work Sans); never use Caesars names, logos or art. Personal project of the owner: never use Coalition Technologies accounts, people,
 credentials or resources.
@@ -24,6 +24,13 @@ credentials or resources.
   themselves, and a yes only counts from someone sober enough to give it.
   Photos and videos only with consent and deleted on request. Real brand names of board games are not used.
 - Writing rules for all copy: no em dashes; no unnecessary list framings; no "this, not that" openers or reversals.
+
+## Articles and research
+- Articles are `content/articles/NN-name.md` with front matter (order, title ≤62 chars, h1, slug, description 110 to 160
+  chars, keyword, updated, at least 3 `Q:`/`A:` pairs). They build to `/<slug>`, `/articles` and the sitemap.
+  Each needs 3+ internal links and a sister-site link; `npm run validate` checks all of it. Never change a published slug.
+- Research lives in `content/stats.json` and builds to `/couples-games-stats`. Every figure must match its linked https source.
+- `/resources` links every game, article and sister site. Board game brand names stay out of articles too.
 
 ## Privacy
 - Everything runs in the browser. No accounts, no server storage, no trackers or cookies, no outbound requests.
