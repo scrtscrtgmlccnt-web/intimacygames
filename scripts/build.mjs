@@ -37,6 +37,8 @@ export function laurel(cls = 'laurel') {
   return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor">${leaves.join('')}</g></svg>`;
 }
 
+// Impact affiliate network site verification, shown on the home page only.
+const IMPACT = 'b05b32b3-4d74-4956-907a-0b8ffa599858';
 const nav = [['/', 'The Games'], ['/quick-games', 'Quick Games'], ['/articles', 'Articles'], ['/resources', 'Resources'], ['/house-rules', 'House Rules']];
 const layout = ({title, description, path, page, body, noindex}) => `<!doctype html>
 <html lang="en">
@@ -58,7 +60,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=${version}">
-</head>
+${page === 'home' ? `<meta name="impact-site-verification" value="${IMPACT}">\n` : ''}</head>
 <body data-page="${page}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -80,7 +82,7 @@ ${body}
       <p><a href="${PATREON}" rel="noopener noreferrer" target="_blank">Support us on Patreon</a></p></div>
   </div>
 </footer>
-<script type="module" src="/app.js?v=${version}"></script>
+${page === 'home' ? `<p style="text-align:center;font-size:11px;color:#888;margin:0 0 16px">Impact-Site-Verification: ${IMPACT}</p>\n` : ''}<script type="module" src="/app.js?v=${version}"></script>
 </body>
 </html>
 `;
