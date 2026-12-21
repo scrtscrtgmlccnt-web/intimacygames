@@ -170,7 +170,7 @@ ${needsPlayers ? `<form class="players" data-players onsubmit="return false">
   const cta = `<p><strong>Ready to deal?</strong> Pick a game from <a href="/">the table</a>, print the cards, and read <a href="/house-rules">the house rules</a> before the first hand.</p>`;
   const head = (mark, kicker, h1, lead = '') => `<section class="game-head"><span class="game-head__coin" aria-hidden="true"><span>${mark}</span></span><div><p class="kicker">${kicker}</p><h1 class="h-display">${h1}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</div></section>`;
   for (const a of articles) out[`${a.slug}.html`] = layout({title: a.title, description: a.description, path: `/${a.slug}`, page: 'article', body: `<div class="game-body read">${articleBody(a, {site: SITE, siteName: 'The Intimacy Games', all: articles, cta})}</div>`});
-  out['articles.html'] = layout({title: 'Sex Game Articles for Couples | The Intimacy Games', description: 'Guides for couples who play: why games build desire, planning a game night for two, strip poker rules, truth or dare questions and more.', path: '/articles', page: 'articles', body: `
+  out['articles.html'] = layout({title: 'Sex Game Articles for Couples | The Intimacy Games', description: 'Guides for couples who play: Christmas sex games, planning a game night for two, strip poker rules, truth or dare questions and more.', path: '/articles', page: 'articles', body: `
 ${head('✎', 'From the library', 'Articles', 'How to plan a game night, play the classics and turn any game on your shelf into something better.')}
 <div class="game-body">${articlesIndex(articles)}</div>`});
   out['couples-games-stats.html'] = layout({title: stats.title, description: stats.description, path: '/couples-games-stats', page: 'stats', body: `
